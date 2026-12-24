@@ -1,1 +1,726 @@
-#hi
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Xenon | Engineering Project</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0d1117;
+    color: white;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #161b22;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #30363d;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #58a6ff;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(
+        180deg,
+        #161b22,
+        #0d1117
+    );
+}
+
+.project-label {
+    color: #58a6ff;
+    font-size: 15px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(50px, 9vw, 90px);
+    letter-spacing: 3px;
+}
+
+.hero h1 span {
+    color: #58a6ff;
+}
+
+.hero p {
+    color: #8b949e;
+    font-size: 20px;
+    margin: 20px auto;
+    max-width: 750px;
+}
+
+.status {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid #238636;
+    border-radius: 25px;
+    color: #3fb950;
+    background: rgba(35,134,54,0.1);
+    margin-top: 15px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #238636;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #2ea043;
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 75px 8%;
+}
+
+h2 {
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+section > p {
+    color: #8b949e;
+    font-size: 18px;
+    max-width: 950px;
+}
+
+/* GRID */
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+/* CARDS */
+
+.card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 30px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #58a6ff;
+}
+
+.card h3 {
+    color: #58a6ff;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #8b949e;
+}
+
+/* SPECIFICATIONS */
+
+.specs {
+    background: #161b22;
+}
+
+.spec-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.spec {
+    background: #21262d;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #30363d;
+}
+
+.spec h3 {
+    color: #58a6ff;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.spec p {
+    color: white;
+    font-size: 18px;
+}
+
+/* DEVELOPMENT */
+
+.timeline {
+    margin-top: 30px;
+    border-left: 3px solid #58a6ff;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    margin-bottom: 35px;
+}
+
+.timeline-item h3 {
+    color: #58a6ff;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    color: #8b949e;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.image-box {
+    height: 220px;
+    border: 2px dashed #30363d;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #8b949e;
+    background: #161b22;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.skill {
+    background: #21262d;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid #30363d;
+}
+
+/* FOOTER */
+
+footer {
+    background: #161b22;
+    border-top: 1px solid #30363d;
+    text-align: center;
+    padding: 35px;
+    color: #8b949e;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <a class="logo" href="index.html">
+        William.dev
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#design">Design</a>
+        <a href="#development">Development</a>
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="project-label">
+        ENGINEERING PROJECT
+    </div>
+
+    <h1>
+        <span>XENON</span>
+    </h1>
+
+    <p>
+        A Modular Precision Drawing & Cutting Machine
+    </p>
+
+    <div class="status">
+        ● In Development
+    </div>
+
+    <br>
+
+    <a href="#overview" class="btn">
+        Explore Xenon ↓
+    </a>
+
+</div>
+
+
+<!-- OVERVIEW -->
+
+<section id="overview">
+
+    <h2>Project Overview</h2>
+
+    <p>
+        Xenon is my ongoing engineering project
+        to design and develop a modular,
+        computer-controlled drawing and cutting
+        machine.
+
+        The aim is to create a versatile platform
+        capable of performing different tasks
+        through interchangeable tool heads.
+
+        The project combines mechanical engineering,
+        electronics, CAD modelling and programming
+        into one system.
+
+        Xenon is also an opportunity to explore
+        precision motion control, automation and
+        modular product design.
+    </p>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section id="design">
+
+    <h2>Key Design Features</h2>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>⚙️ Modular Tool Heads</h3>
+
+            <p>
+                A proposed quick-change tool system
+                designed to allow different attachments
+                to be installed without rebuilding
+                the machine.
+
+                Concepts include pen plotting,
+                knife cutting and other future tools.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>📐 Precision Motion</h3>
+
+            <p>
+                A stepper-motor-driven motion system
+                intended to provide accurate,
+                repeatable positioning across
+                the working area.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🔌 Custom Electronics</h3>
+
+            <p>
+                Exploring ESP32-based control,
+                motor drivers, limit switches
+                and electrical connections
+                for interchangeable modules.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🖥️ User Interface</h3>
+
+            <p>
+                Investigating a touchscreen
+                interface for machine control,
+                settings and project management.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🧲 Quick Connections</h3>
+
+            <p>
+                Exploring pogo-pin electrical
+                contacts for connecting
+                interchangeable tool heads.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🛠️ Modular Architecture</h3>
+
+            <p>
+                Considering different machine
+                sizes and configurations,
+                including A4 and A3 formats.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNICAL SPECS -->
+
+<section class="specs">
+
+    <h2>Technical Specifications</h2>
+
+    <p>
+        Current design concepts and components
+        being considered for Xenon.
+        Final specifications may change.
+    </p>
+
+    <div class="spec-list">
+
+        <div class="spec">
+            <h3>Controller</h3>
+            <p>ESP32</p>
+        </div>
+
+        <div class="spec">
+            <h3>Motion System</h3>
+            <p>Stepper Motors</p>
+        </div>
+
+        <div class="spec">
+            <h3>Machine Formats</h3>
+            <p>A4 / A3 Concepts</p>
+        </div>
+
+        <div class="spec">
+            <h3>Tool System</h3>
+            <p>Interchangeable Modules</p>
+        </div>
+
+        <div class="spec">
+            <h3>Tool Connections</h3>
+            <p>Pogo Pins (Concept)</p>
+        </div>
+
+        <div class="spec">
+            <h3>Development Status</h3>
+            <p>Design & Prototyping</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DEVELOPMENT -->
+
+<section id="development">
+
+    <h2>Development Process</h2>
+
+    <p>
+        Xenon is being developed through
+        a series of design and engineering stages.
+    </p>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>01 | Initial Concept</h3>
+
+            <p>
+                Developing the idea for a modular
+                machine capable of performing
+                multiple drawing and cutting tasks.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>02 | Mechanical Design</h3>
+
+            <p>
+                Exploring frame layouts,
+                motion systems and CAD designs
+                for the machine structure.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>03 | Electronics</h3>
+
+            <p>
+                Investigating ESP32 control,
+                stepper motors, sensors
+                and electrical connections.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>04 | Tool Head Development</h3>
+
+            <p>
+                Designing interchangeable
+                attachments and exploring
+                methods of mechanical
+                and electrical connection.
+            </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <h3>05 | Testing & Improvements</h3>
+
+            <p>
+                Planned testing of motion accuracy,
+                reliability and tool-head operation,
+                followed by design improvements.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT GALLERY -->
+
+<section id="gallery">
+
+    <h2>Project Gallery</h2>
+
+    <p>
+        CAD renders, prototype photographs
+        and development updates will be
+        added as the project progresses.
+    </p>
+
+    <div class="gallery">
+
+        <div class="image-box">
+            📷 CAD Design Image
+        </div>
+
+        <div class="image-box">
+            📷 Mechanical Prototype
+        </div>
+
+        <div class="image-box">
+            📷 Electronics Development
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGIES -->
+
+<section>
+
+    <h2>Technologies & Skills</h2>
+
+    <div class="skills">
+
+        <div class="skill">Mechanical Engineering</div>
+
+        <div class="skill">CAD Modelling</div>
+
+        <div class="skill">ESP32</div>
+
+        <div class="skill">Stepper Motors</div>
+
+        <div class="skill">Electronics</div>
+
+        <div class="skill">3D Printing</div>
+
+        <div class="skill">Automation</div>
+
+        <div class="skill">Prototyping</div>
+
+    </div>
+
+</section>
+
+
+<!-- FUTURE PLANS -->
+
+<section>
+
+    <h2>Future Development</h2>
+
+    <p>
+        Future development will focus on refining
+        the mechanical design, improving the
+        interchangeable tool-head system,
+        integrating electronics and developing
+        reliable machine-control software.
+
+        The long-term goal is to create a
+        functional, adaptable machine that
+        demonstrates practical engineering
+        and product-development skills.
+    </p>
+
+    <br>
+
+    <a href="index.html" class="btn">
+        ← Back to Portfolio
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © <span id="year"></span> William |
+        Xenon Engineering Project
+    </p>
+
+    <p>
+        Designed & Developed by William
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
