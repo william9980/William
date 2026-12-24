@@ -1,16 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>William | Portfolio</title>
+<title>William | Engineering Portfolio</title>
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -20,12 +26,15 @@ body {
     line-height: 1.6;
 }
 
+/* NAVIGATION */
+
 header {
+    background: #161b22;
     padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #161b22;
+    border-bottom: 1px solid #30363d;
 }
 
 .logo {
@@ -37,20 +46,24 @@ header {
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
+    margin-left: 25px;
+    transition: 0.3s;
 }
 
 nav a:hover {
     color: #58a6ff;
 }
 
+/* HERO SECTION */
+
 .hero {
     text-align: center;
-    padding: 110px 20px;
+    padding: 120px 20px;
 }
 
 .hero h1 {
-    font-size: clamp(36px, 7vw, 60px);
+    font-size: clamp(36px, 7vw, 65px);
+    margin-bottom: 15px;
 }
 
 .hero span {
@@ -59,16 +72,20 @@ nav a:hover {
 
 .hero p {
     color: #8b949e;
-    margin: 20px 0;
+    font-size: 20px;
+    margin-bottom: 30px;
 }
+
+/* BUTTONS */
 
 .btn {
     display: inline-block;
-    padding: 12px 25px;
+    padding: 14px 28px;
     background: #238636;
     color: white;
     text-decoration: none;
     border-radius: 8px;
+    font-weight: bold;
     transition: 0.3s;
 }
 
@@ -77,14 +94,24 @@ nav a:hover {
     transform: translateY(-3px);
 }
 
+/* SECTIONS */
+
 section {
-    padding: 70px 8%;
+    padding: 75px 8%;
 }
 
 h2 {
-    font-size: 32px;
+    font-size: 34px;
     margin-bottom: 30px;
 }
+
+.about p {
+    color: #8b949e;
+    max-width: 850px;
+    font-size: 18px;
+}
+
+/* PROJECT GRID */
 
 .projects {
     display: grid;
@@ -93,34 +120,44 @@ h2 {
     gap: 25px;
 }
 
+/* PROJECT CARDS */
+
 .card {
     background: #161b22;
-    padding: 25px;
     border: 1px solid #30363d;
-    border-radius: 12px;
+    padding: 30px;
+    border-radius: 14px;
     transition: 0.3s;
 }
 
 .card:hover {
     transform: translateY(-8px);
     border-color: #58a6ff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
 .card h3 {
     color: #58a6ff;
-    margin-bottom: 10px;
+    font-size: 23px;
+    margin-bottom: 15px;
 }
 
 .card p {
     color: #8b949e;
+    margin-bottom: 20px;
 }
 
 .card a {
-    display: inline-block;
-    margin-top: 15px;
     color: #58a6ff;
     text-decoration: none;
+    font-weight: bold;
 }
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* SKILLS */
 
 .skills {
     display: flex;
@@ -130,59 +167,108 @@ h2 {
 
 .skill {
     background: #21262d;
-    padding: 10px 18px;
-    border-radius: 20px;
+    border: 1px solid #30363d;
+    padding: 12px 20px;
+    border-radius: 25px;
+    transition: 0.3s;
 }
 
+.skill:hover {
+    border-color: #58a6ff;
+    transform: translateY(-3px);
+}
+
+/* GOALS */
+
+.goals {
+    background: #161b22;
+}
+
+.goals p {
+    color: #8b949e;
+    font-size: 18px;
+    max-width: 850px;
+}
+
+/* FOOTER */
+
 footer {
+    background: #161b22;
+    border-top: 1px solid #30363d;
     text-align: center;
     padding: 30px;
-    background: #161b22;
     color: #8b949e;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+/* MOBILE */
 
 @media (max-width: 600px) {
+
     header {
         flex-direction: column;
         gap: 15px;
     }
 
     nav a {
-        margin: 0 8px;
+        margin: 0 10px;
     }
+
+    .hero {
+        padding: 80px 20px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
 }
+
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
-    <div class="logo">William.dev</div>
+
+    <div class="logo">
+        William.dev
+    </div>
 
     <nav>
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
+        <a href="#goals">Goals</a>
     </nav>
+
 </header>
 
+
+<!-- HERO -->
+
 <div class="hero">
-    <h1>Hi, I'm <span>William</span></h1>
+
+    <h1>
+        Hi, I'm <span>William.</span>
+    </h1>
 
     <p>
         Engineering Enthusiast | Developer | Maker
     </p>
 
-    <a class="btn" href="#projects">
-        Explore My Projects
+    <a href="#projects" class="btn">
+        Explore My Projects ↓
     </a>
+
 </div>
 
-<section id="about">
+
+<!-- ABOUT -->
+
+<section id="about" class="about">
+
     <h2>About Me</h2>
 
     <p>
@@ -190,83 +276,178 @@ html {
         coding and creating innovative projects.
 
         I enjoy designing mechanical systems,
-        building electronics and bringing ideas
-        to life through 3D printing.
+        experimenting with electronics and
+        bringing ideas to life through 3D printing.
+
+        My long-term ambition is to pursue a career
+        in Formula 1 engineering, where I can combine
+        my interests in mechanical design,
+        technology and problem-solving.
     </p>
+
 </section>
 
+
+<!-- PROJECTS -->
+
 <section id="projects">
+
     <h2>Featured Projects</h2>
 
     <div class="projects">
 
+        <!-- XENON -->
+
         <div class="card">
-            <h3>Xenon Plotter</h3>
+
+            <h3>⚙️ Xenon Plotter</h3>
 
             <p>
                 A modular drawing and cutting machine
-                featuring interchangeable tool heads
-                and custom electronics.
+                featuring interchangeable tool heads,
+                custom electronics and precision
+                motion control.
+
+                Designed to explore mechanical
+                engineering, automation and
+                embedded systems.
             </p>
 
-<a href="xenon.html">View Project →</a>
-            
-        </div>
-
-        <div class="card">
-            <h3>3D Printing Projects</h3>
-
-            <p>
-                Custom-designed 3D printed components,
-                prototypes and mechanical designs.
-            </p>
-
-            <a href="https://github.com/"
-               target="_blank" rel="noopener noreferrer">
+            <a href="xenon.html">
                 View Project →
             </a>
+
         </div>
 
+
+        <!-- 3D PRINTING -->
+
         <div class="card">
-            <h3>Electronics Projects</h3>
+
+            <h3>🖨️ 3D Printing & CAD</h3>
 
             <p>
-                Projects using ESP32, Arduino,
-                motors, sensors and custom circuits.
+                Designing and manufacturing custom
+                mechanical components using CAD
+                software and 3D printing.
+
+                Exploring prototyping, functional
+                design and manufacturing techniques.
             </p>
 
-            <a href="https://github.com/"
-               target="_blank" rel="noopener noreferrer">
+            <a href="3d-printing.html">
                 View Project →
             </a>
+
+        </div>
+
+
+        <!-- ELECTRONICS -->
+
+        <div class="card">
+
+            <h3>⚡ Electronics Projects</h3>
+
+            <p>
+                Building electronic systems using
+                ESP32, Arduino, stepper motors,
+                sensors and custom circuits.
+
+                Combining hardware and software
+                to create practical engineering
+                solutions.
+            </p>
+
+            <a href="electronics.html">
+                View Project →
+            </a>
+
         </div>
 
     </div>
+
 </section>
+
+
+<!-- SKILLS -->
 
 <section id="skills">
-    <h2>My Skills</h2>
+
+    <h2>My Skills & Technologies</h2>
 
     <div class="skills">
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">JavaScript</div>
-        <div class="skill">Python</div>
-        <div class="skill">Arduino</div>
-        <div class="skill">ESP32</div>
-        <div class="skill">CAD Design</div>
+
+        <div class="skill">Mechanical Design</div>
+
+        <div class="skill">CAD Modelling</div>
+
         <div class="skill">3D Printing</div>
+
+        <div class="skill">Arduino</div>
+
+        <div class="skill">ESP32</div>
+
         <div class="skill">Electronics</div>
+
+        <div class="skill">Prototyping</div>
+
+        <div class="skill">Stepper Motors</div>
+
+        <div class="skill">Programming</div>
+
+        <div class="skill">Engineering Design</div>
+
     </div>
+
 </section>
 
+
+<!-- GOALS -->
+
+<section id="goals" class="goals">
+
+    <h2>My Engineering Goals</h2>
+
+    <p>
+        My goal is to continue developing my
+        engineering knowledge through practical
+        projects, programming and mechanical design.
+
+        I'm particularly interested in motorsport
+        engineering and hope to pursue a career
+        working on advanced Formula 1 technology.
+
+        Through my projects, I aim to improve my
+        understanding of design, manufacturing,
+        electronics and problem-solving.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
 <footer>
-    <p>© <span id="year"></span> William | Built with passion</p>
+
+    <p>
+        © <span id="year"></span> William |
+        Engineering Portfolio
+    </p>
+
+    <p>
+        Designed & Built by William
+    </p>
+
 </footer>
 
+
+<!-- JAVASCRIPT -->
+
 <script>
+
 document.getElementById("year").textContent =
     new Date().getFullYear();
+
 </script>
 
 </body>
