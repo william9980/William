@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>3D Printing & CAD | William</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0d1117;
+    color: white;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+header {
+    background: #161b22;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #30363d;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #58a6ff;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 110px 20px;
+    background: linear-gradient(180deg, #161b22, #0d1117);
+}
+
+.project-label {
+    color: #58a6ff;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 75px);
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #58a6ff;
+}
+
+.hero p {
+    color: #8b949e;
+    font-size: 20px;
+    margin: 20px auto;
+    max-width: 750px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #238636;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #2ea043;
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 75px 8%;
+}
+
+h2 {
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+section > p {
+    color: #8b949e;
+    font-size: 18px;
+    max-width: 950px;
+}
+
+/* PROJECT CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 30px;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #58a6ff;
+}
+
+.card h3 {
+    color: #58a6ff;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.card p {
+    color: #8b949e;
+}
+
+/* EQUIPMENT */
+
+.equipment {
+    background: #161b22;
+}
+
+.spec-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.spec {
+    background: #21262d;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #30363d;
+}
+
+.spec h3 {
+    color: #58a6ff;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.spec p {
+    color: white;
+    font-size: 18px;
+}
+
+/* DEVELOPMENT TIMELINE */
+
+.timeline {
+    margin-top: 30px;
+    border-left: 3px solid #58a6ff;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    margin-bottom: 35px;
+}
+
+.timeline-item h3 {
+    color: #58a6ff;
+    margin-bottom: 10px;
+}
+
+.timeline-item p {
+    color: #8b949e;
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.image-box {
+    height: 220px;
+    border: 2px dashed #30363d;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #8b949e;
+    background: #161b22;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.skill {
+    background: #21262d;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid #30363d;
+}
+
+/* FOOTER */
+
+footer {
+    background: #161b22;
+    border-top: 1px solid #30363d;
+    text-align: center;
+    padding: 35px;
+    color: #8b949e;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        padding: 75px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <a class="logo" href="index.html">William.dev</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#workflow">Workflow</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="project-label">
+        DESIGN & MANUFACTURING
+    </div>
+
+    <h1>
+        <span>3D PRINTING</span> & CAD
+    </h1>
+
+    <p>
+        Turning Digital Designs Into Physical Creations
+    </p>
+
+    <a href="#overview" class="btn">
+        Explore My Work ↓
+    </a>
+
+</div>
+
+<!-- OVERVIEW -->
+
+<section id="overview">
+
+    <h2>Project Overview</h2>
+
+    <p>
+        3D printing and CAD modelling are central
+        to my interest in engineering and product
+        development.
+
+        I enjoy designing functional components,
+        creating prototypes and experimenting
+        with different mechanical designs.
+
+        Using CAD software and 3D printing,
+        I can transform ideas into physical
+        objects, test their performance and
+        improve designs through iteration.
+
+        This process allows me to explore
+        mechanical engineering, manufacturing
+        and practical problem-solving.
+    </p>
+
+</section>
+
+<!-- PROJECT TYPES -->
+
+<section id="projects">
+
+    <h2>My 3D Printing Projects</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>⚙️ Mechanical Components</h3>
+            <p>
+                Designing functional parts for
+                engineering projects, including
+                brackets, mounts, housings and
+                mechanical assemblies.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>📐 CAD Modelling</h3>
+            <p>
+                Creating detailed digital models
+                using CAD software.
+
+                Exploring dimensions, tolerances,
+                assemblies and mechanical design.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🛠️ Rapid Prototyping</h3>
+            <p>
+                Producing physical prototypes
+                to test ideas before refining
+                the final design.
+
+                Using feedback from each
+                iteration to improve functionality.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 Engineering Projects</h3>
+            <p>
+                Using 3D printing to support
+                larger engineering builds,
+                including electronics enclosures
+                and mechanical components
+                for Xenon.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🎨 Creative Designs</h3>
+            <p>
+                Exploring creative applications
+                of 3D printing, including
+                decorative objects, custom
+                accessories and personalised designs.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🔧 Design Improvements</h3>
+            <p>
+                Experimenting with different
+                geometries, print orientations
+                and design changes to improve
+                printed components.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EQUIPMENT -->
+
+<section class="equipment">
+
+    <h2>Equipment & Software</h2>
+
+    <p>
+        Some of the equipment and software
+        I use for designing and producing
+        my projects.
+    </p>
+
+    <div class="spec-list">
+
+        <div class="spec">
+            <h3>3D Printer</h3>
+            <p>Bambu Lab P2S Combo</p>
+        </div>
+
+        <div class="spec">
+            <h3>CAD Software</h3>
+            <p>Onshape</p>
+        </div>
+
+        <div class="spec">
+            <h3>CAD Experience</h3>
+            <p>Fusion 360</p>
+        </div>
+
+        <div class="spec">
+            <h3>Manufacturing Method</h3>
+            <p>FDM 3D Printing</p>
+        </div>
+
+        <div class="spec">
+            <h3>Design Focus</h3>
+            <p>Functional Components</p>
+        </div>
+
+        <div class="spec">
+            <h3>Development Method</h3>
+            <p>Iterative Prototyping</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WORKFLOW -->
+
+<section id="workflow">
+
+    <h2>My Design Process</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h3>01 | Concept</h3>
+            <p>
+                Identifying a problem or an idea
+                that could be solved through
+                design and manufacturing.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>02 | CAD Design</h3>
+            <p>
+                Creating a digital model,
+                considering dimensions,
+                mechanical requirements and
+                manufacturing methods.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>03 | Preparation</h3>
+            <p>
+                Preparing the model for printing,
+                selecting appropriate settings
+                and checking print orientation.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>04 | Manufacturing</h3>
+            <p>
+                Producing the physical component
+                using my 3D printer.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>05 | Testing</h3>
+            <p>
+                Checking the printed component's
+                dimensions, fit and functionality.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>06 | Iteration</h3>
+            <p>
+                Improving the CAD design based
+                on testing results and producing
+                revised prototypes where needed.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+    <h2>Project Gallery</h2>
+
+    <p>
+        A collection of CAD models,
+        3D printed components and
+        engineering prototypes.
+    </p>
+
+    <div class="gallery">
+
+        <div class="image-box">
+            📷 CAD Models
+        </div>
+
+        <div class="image-box">
+            📷 3D Printed Components
+        </div>
+
+        <div class="image-box">
+            📷 Mechanical Prototypes
+        </div>
+
+        <div class="image-box">
+            📷 Creative Prints
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section>
+
+    <h2>Skills & Technologies</h2>
+
+    <div class="skills">
+
+        <div class="skill">CAD Modelling</div>
+        <div class="skill">3D Printing</div>
+        <div class="skill">Onshape</div>
+        <div class="skill">Fusion 360</div>
+        <div class="skill">Mechanical Design</div>
+        <div class="skill">Prototyping</div>
+        <div class="skill">Product Development</div>
+        <div class="skill">Manufacturing</div>
+
+    </div>
+
+</section>
+
+<!-- FUTURE DEVELOPMENT -->
+
+<section>
+
+    <h2>Future Development</h2>
+
+    <p>
+        I aim to continue improving my CAD
+        modelling skills, designing more
+        complex mechanical assemblies and
+        exploring advanced manufacturing
+        techniques.
+
+        I also plan to use 3D printing
+        extensively in future engineering
+        projects, including further
+        development of Xenon.
+
+        My long-term goal is to develop
+        the skills required to design,
+        prototype and manufacture
+        sophisticated engineering systems.
+    </p>
+
+    <br>
+
+    <a href="index.html" class="btn">
+        ← Back to Portfolio
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © <span id="year"></span> William |
+        3D Printing & CAD
+    </p>
+
+    <p>
+        Designed & Developed by William
+    </p>
+
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
